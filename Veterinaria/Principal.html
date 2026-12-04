@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veterinaria Huellitas Felices | Atención y Bienestar Animal</title>
+    <link rel="stylesheet" href="fondo.css">
+</head>
+<body>
+
+    <nav class="navbar" aria-label="Navegación principal">
+        <div class="nav-inner">
+            <a href="#inicio" class="marca">Huellitas Felices</a>
+            <ul class="nav-links">
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#agenda">Agendar Cita</a></li>
+                <li><a href="#citas-registradas">Agenda</a></li>
+                <li><a href="#herramientas">Cuidado</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="inicio" class="hero">
+        <span class="badge-urgencia">Urgencias 24/7: 753 120 6459 · 753 140 6097</span>
+        <h1 id="titulo">Veterinaria Huellitas Felices</h1>
+        <p class="hero-subtitulo">Atención veterinaria integral, preventiva y estética con trato cercano y profesional.</p>
+        <div class="header-acciones">
+            <button type="button" id="botonTitulo" class="btn-claro">Pausar Rotación</button>
+            <button type="button" id="btnColor" class="btn-claro">Cambiar Tema</button>
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <!-- Sección 1: Catálogo de servicios -->
+        <section id="servicios" class="seccion-bloque">
+            <div class="seccion-encabezado">
+                <h2>Servicios Veterinarios</h2>
+                <p>Selecciona un servicio para prellenarlo directamente en tu solicitud de cita.</p>
+            </div>
+            <div class="grid-servicios">
+                <article class="servicio-card">
+                    <span class="etiqueta">Clínica</span>
+                    <h3>Consulta General</h3>
+                    <p>Evaluación clínica completa, revisión de signos vitales y orientación médica preventiva.</p>
+                    <div class="servicio-meta">30 min</div>
+                    <button type="button" class="btn-outline btn-seleccionar-servicio" data-servicio="Consulta General">Agendar consulta</button>
+                </article>
+
+                <article class="servicio-card">
+                    <span class="etiqueta">Prevención</span>
+                    <h3>Vacunación</h3>
+                    <p>Esquemas de inmunización al día para perros y gatos con registro y seguimiento.</p>
+                    <div class="servicio-meta">20 min</div>
+                    <button type="button" class="btn-outline btn-seleccionar-servicio" data-servicio="Vacunación">Agendar vacuna</button>
+                </article>
+
+                <article class="servicio-card">
+                    <span class="etiqueta">Bienestar</span>
+                    <h3>Baño y Estética</h3>
+                    <p>Baño medicado o cosmético, secado, cepillado y corte higiénico adaptados a su pelaje.</p>
+                    <div class="servicio-meta">60 min</div>
+                    <button type="button" class="btn-outline btn-seleccionar-servicio" data-servicio="Baño y Estética">Agendar baño</button>
+                </article>
+
+                <article class="servicio-card">
+                    <span class="etiqueta">24 Horas</span>
+                    <h3>Urgencias</h3>
+                    <p>Atención prioritaria ante incidentes, malestar agudo o situaciones fuera de horario regular.</p>
+                    <div class="servicio-meta">Atención 24/7</div>
+                    <button type="button" class="btn-outline btn-seleccionar-servicio" data-servicio="Urgencia">Solicitar urgencia</button>
+                </article>
+            </div>
+        </section>
+
+        <!-- Sección 2: Formulario de cita, turnos y galería -->
+        <section id="agenda" class="grid-principal">
+
+            <article class="tarjeta">
+                <div class="tarjeta-header">
+                    <h2>Agendar Consulta</h2>
+                    <p class="subtexto">Completa los datos para registrar una solicitud de cita.</p>
+                </div>
+                <form id="formulario" novalidate>
+                    <div class="campo">
+                        <label for="nombre">Nombre del dueño o mascota *</label>
+                        <input type="text" id="nombre" placeholder="Ej. Sofía / Toby" required>
+                    </div>
+
+                    <div class="campo-doble">
+                        <div class="campo">
+                            <label for="especie">Especie *</label>
+                            <select id="especie">
+                                <option value="Perro">Perro</option>
+                                <option value="Gato">Gato</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="campo">
+                            <label for="fechaCita">Fecha deseada *</label>
+                            <input type="date" id="fechaCita" required>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="servicio">Servicio requerido *</label>
+                        <select id="servicio">
+                            <option value="">Selecciona un servicio...</option>
+                            <option value="Consulta General">Consulta General</option>
+                            <option value="Vacunación">Vacunación</option>
+                            <option value="Baño y Estética">Baño y Estética</option>
+                            <option value="Desparasitación">Desparasitación</option>
+                            <option value="Urgencia">Urgencia</option>
+                        </select>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefono">Teléfono de contacto (opcional)</label>
+                        <input type="tel" id="telefono" placeholder="10 dígitos (ej. 7531206459)" maxlength="10">
+                    </div>
+
+                    <button type="submit" class="btn-primario">Registrar Cita</button>
+                </form>
+                <p id="mensajeFormulario" class="mensaje" role="status" aria-live="polite"></p>
+            </article>
+
+            <article class="tarjeta">
+                <div class="tarjeta-header">
+                    <h2>Turnos en Sala</h2>
+                    <p class="subtexto">Control rápido de pacientes esperando atención.</p>
+                </div>
+                <div id="contador" class="numero-contador">0</div>
+                <div class="grupo-botones">
+                    <button type="button" id="sumar" class="btn-primario">Agregar (+)</button>
+                    <button type="button" id="restar" class="btn-neutro">Atendido (-)</button>
+                </div>
+            </article>
+
+            <article class="tarjeta">
+                <div class="tarjeta-header">
+                    <h2>Pacientes y Galería</h2>
+                    <p class="subtexto">Casos y visitas recientes en la clínica.</p>
+                </div>
+                <div class="marco-imagen">
+                    <img id="imagen" src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400" alt="Mascota atendida en la veterinaria">
+                </div>
+                <p id="pieFoto" class="pie-foto">Paciente 1 — Consulta y revisión general</p>
+                <button type="button" id="btnImagen" class="btn-neutro">Cambiar Mascota</button>
+            </article>
+
+        </section>
+
+        <!-- Sección 3: Agenda registrada con métricas y búsqueda -->
+        <section id="citas-registradas" class="tarjeta tarjeta-ancha">
+            <div class="encabezado-lista">
+                <div>
+                    <h2>Citas Registradas (<span id="totalCitas">0</span>)</h2>
+                    <p class="subtexto">Consulta, filtra, exporta o administra las citas almacenadas en este navegador.</p>
+                </div>
+                <div class="acciones-agenda">
+                    <button type="button" id="btnExportar" class="btn-outline-sm">Descargar Reporte</button>
+                    <button type="button" id="btnModoRecepcion" class="btn-neutro">Modo Recepción</button>
+                    <button type="button" id="btnLimpiarCitas" class="btn-peligro" style="display: none;">Limpiar Todo</button>
+                </div>
+            </div>
+
+            <div class="metricas-citas">
+                <div class="metrica-item">
+                    <span class="metrica-valor" id="statTotal">0</span>
+                    <span class="metrica-etiqueta">Total</span>
+                </div>
+                <div class="metrica-item">
+                    <span class="metrica-valor" id="statPendientes">0</span>
+                    <span class="metrica-etiqueta">Pendientes</span>
+                </div>
+                <div class="metrica-item">
+                    <span class="metrica-valor" id="statUrgencias">0</span>
+                    <span class="metrica-etiqueta">Urgencias</span>
+                </div>
+                <div class="metrica-item">
+                    <span class="metrica-valor" id="statEstetica">0</span>
+                    <span class="metrica-etiqueta">Baño y Estética</span>
+                </div>
+            </div>
+
+            <div class="filtros-agenda">
+                <input type="search" id="buscarCita" placeholder="Buscar cita por nombre, especie o servicio...">
+                <select id="filtroEstado" aria-label="Filtrar por estado">
+                    <option value="todas">Todas las citas</option>
+                    <option value="pendiente">Solo pendientes</option>
+                    <option value="atendida">Solo atendidas</option>
+                </select>
+            </div>
+
+            <ul id="listaCitas" class="lista-citas"></ul>
+        </section>
+
+        <!-- Sección 4: Horarios y herramienta adicional -->
+        <section id="herramientas" class="grid-dos">
+
+            <article class="tarjeta">
+                <div class="tarjeta-header">
+                    <h2>Horarios y Emergencias</h2>
+                    <p class="subtexto">Información de atención regular y líneas directas.</p>
+                </div>
+                <p id="texto" class="texto-horarios">
+                    Atendemos de Lunes a Sábado de 9:00 AM a 7:00 PM. Urgencias veterinarias 24/7 al 7531206459 o 7531406097.
+                </p>
+                <button type="button" id="btnOcultar" class="btn-neutro">Ocultar Horario</button>
+            </article>
+
+            <article class="tarjeta">
+                <div class="tarjeta-header">
+                    <h2>Calculadora de Agua Diaria</h2>
+                    <p class="subtexto">Estimación orientativa (50 ml por kg de peso).</p>
+                </div>
+                <form id="formAgua" novalidate>
+                    <div class="campo">
+                        <label for="pesoMascota">Peso de la mascota (kg)</label>
+                        <input type="number" id="pesoMascota" step="0.1" min="0.5" max="120" placeholder="Ej. 8.5">
+                    </div>
+                    <button type="submit" class="btn-primario">Calcular Hidratación</button>
+                </form>
+                <p id="resultadoAgua" class="mensaje" role="status" aria-live="polite"></p>
+            </article>
+
+        </section>
+
+    </main>
+
+    <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <div>
+                <strong>Veterinaria Huellitas Felices</strong>
+                <p>Lunes a Sábado: 9:00 AM – 7:00 PM · Urgencias 24/7</p>
+            </div>
+            <p class="footer-nota"></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
